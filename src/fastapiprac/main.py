@@ -33,13 +33,11 @@ def save_data():
         json.dump(data, f, ensure_ascii=False, indent=4)
 
 
-# Получить все книги
 @app.get("/books", response_model=list[Book])
 async def get_books():
     return data["books"]
 
 
-# Получить книгу по ID
 @app.get("/books/{book_id}", response_model=Book)
 async def get_book(book_id: int):
     for book in data["books"]:
@@ -48,7 +46,6 @@ async def get_book(book_id: int):
     raise HTTPException(status_code=404, detail="Книга не найдена")
 
 
-# Добавить книгу
 @app.post("/books", response_model=Book)
 async def add_book(new_book: Book):
     for book in data["books"]:
@@ -59,7 +56,6 @@ async def add_book(new_book: Book):
     return new_book
 
 
-# Удалить книгу по ID
 @app.delete("/books/{book_id}")
 async def delete_book(book_id: int):
     for book in data["books"]:
@@ -70,7 +66,6 @@ async def delete_book(book_id: int):
     raise HTTPException(status_code=404, detail="Книга не найдена")
 
 
-# Обновить книгу по ID
 @app.put("/books/{book_id}", response_model=Book)
 async def update_book(book_id: int, updated_book: Book):
     for i, book in enumerate(data["books"]):
