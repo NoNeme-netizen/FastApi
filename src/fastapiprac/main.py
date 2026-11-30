@@ -12,7 +12,6 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# Путь к data.json рядом с main.py (работает при любом способе запуска)
 DATA_FILE = Path(__file__).parent / "data.json"
 
 with open(DATA_FILE, "r", encoding="utf-8") as f:
