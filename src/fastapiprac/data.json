@@ -20,12 +20,12 @@
         },
         {
             "id": 3,
-            "title": "Мастер и Маргарита",
-            "author": "Михаил Булгаков",
-            "year": 1967,
-            "genre": "Мистика",
-            "price": 750.99,
-            "in_stock": false
+            "title": "string",
+            "author": "string",
+            "year": 0,
+            "genre": "string",
+            "price": 0.0,
+            "in_stock": true
         },
         {
             "id": 4,
